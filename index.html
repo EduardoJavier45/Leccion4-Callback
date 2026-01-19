@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 4 - Callbacks</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Lección 4: Callbacks en JavaScript</h1>
+        <p>Abre la consola del navegador (F12) para ver los resultados de los ejercicios.</p>
+        
+        <div class="ejercicios">
+            <div class="ejercicio">
+                <h2>Ejercicio 1: Validación de Números</h2>
+                <p>Valida si la entrada del usuario es un número válido.</p>
+                <button onclick="ejecutarEjercicio1()">Probar Ejercicio 1</button>
+            </div>
+            
+            <div class="ejercicio">
+                <h2>Ejercicio 2: Sumatoria con Retraso</h2>
+                <p>Calcula la suma de números impares con un retraso de 5 segundos.</p>
+                <button onclick="ejecutarEjercicio2()">Probar Ejercicio 2</button>
+            </div>
+            
+            <div class="ejercicio">
+                <h2>Ejercicio 3: Sumatorias Sucesivas</h2>
+                <p>Calcula sumatorias sucesivas y maneja errores según el resultado.</p>
+                <button onclick="ejecutarEjercicio3()">Probar Ejercicio 3</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/callbacks.js"></script>
+    <script>
+        // Funciones para probar los ejercicios desde los botones
+        function ejecutarEjercicio1() {
+            console.log("\n🔹 EJECUTANDO EJERCICIO 1...");
+            validarNumero((esValido, valor) => {
+                if (esValido) {
+                    console.log("✓ Número válido: " + valor);
+                    alert("✓ Número válido: " + valor);
+                } else {
+                    console.log("✗ Ud. ingresó caracteres incorrectos: " + valor);
+                    alert("✗ Ud. ingresó caracteres incorrectos: " + valor);
+                }
+            });
+        }
+
+        function ejecutarEjercicio2() {
+            console.log("\n🔹 EJECUTANDO EJERCICIO 2...");
+            const numero = parseInt(prompt("Ingrese un número para calcular la sumatoria de impares:"));
+            if (!isNaN(numero)) {
+                console.log(`Calculando sumatoria de impares hasta ${numero}...`);
+                console.log("Esperando 5 segundos...");
+                calcular_y_avisar_despues(numero, (resultado) => {
+                    console.log(`El valor de la sumatoria es ${resultado}. Este resultado se obtuvo hace 5 segundos`);
+                    alert(`El valor de la sumatoria es ${resultado}. Este resultado se obtuvo hace 5 segundos`);
+                });
+            } else {
+                alert("Por favor, ingrese un número válido");
+            }
+        }
+
+        function ejecutarEjercicio3() {
+            console.log("\n🔹 EJECUTANDO EJERCICIO 3...");
+            const numero = parseInt(prompt("Ingrese un número para calcular sumatorias sucesivas:"));
+            if (!isNaN(numero)) {
+                calcular_y_avisar_dependiendo(
+                    numero,
+                    (num, resultado) => {
+                        const mensaje = `✓ Las sumatorias sucesivas de ${num} es ${resultado}`;
+                        console.log(mensaje);
+                        alert(mensaje);
+                    },
+                    (num, resultado) => {
+                        const mensaje = `✗ El número ${num} sobrepasa el objetivo. Resultado: ${resultado}`;
+                        console.log(mensaje);
+                        alert(mensaje);
+                    }
+                );
+            } else {
+                alert("Por favor, ingrese un número válido");
+            }
+        }
+    </script>
+</body>
+</html>
